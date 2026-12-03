@@ -44,7 +44,7 @@ nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:cent
 /* ===== hero: poster type sliding apart, work floating at depths ===== */
 #hero{height:230vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.float{position:absolute;inset:0;pointer-events:none}
+.float{position:absolute;inset:0;pointer-events:none;z-index:0}
 .layer{position:absolute;inset:0;will-change:transform}
 .tile{position:absolute;width:var(--w);transform:translate(-50%,-50%) rotate(var(--r));border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .tile img{width:100%;height:100%;object-fit:cover}
@@ -52,11 +52,11 @@ nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:cent
 .tile.vinyl{border-radius:50%;aspect-ratio:1;background:repeating-radial-gradient(circle,#161514 0 2px,#22201e 2px 3px);animation:spin 6s linear infinite}
 .tile.vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#0d0c0b 0 9%,var(--mus) 10%)}
 @keyframes spin{to{rotate:360deg}}
-.title{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;z-index:2;pointer-events:none}
+.title{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;z-index:3;pointer-events:none}
 .title h1{font-size:clamp(54px,14.6vw,250px);font-stretch:125%;line-height:.82;letter-spacing:-.045em}
 .title h1 span{display:block;will-change:transform}
 .title h1 .b{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.under{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:1;padding:0 24px}
+.under{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:2;padding:0 24px;text-shadow:0 2px 30px rgba(13,12,11,.9)}
 .under p{font-size:clamp(30px,5.4vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0}
 .under p a{font-family:"Serif",Georgia,serif;font-style:italic;font-weight:400;padding:0 .04em}
 .under .mono{margin-top:22px;color:var(--dim)}
@@ -196,18 +196,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="float">
     <div class="layer" id="L1">
       <div class="tile" style="left:12%;top:24%;--w:min(22vw,300px);--r:-6deg"><img src="assets/img/barber-cut.jpg" alt=""></div>
-      <div class="tile" style="left:86%;top:72%;--w:min(24vw,330px);--r:5deg"><img src="assets/img/glam-drone.jpg" alt=""></div>
+      <div class="tile" style="left:84%;top:30%;--w:min(21vw,300px);--r:4deg;aspect-ratio:3/4"><img src="assets/img/on-set.jpg" alt="On set with Trifocal: a Blackmagic camera framing a green-screen shoot"></div>
+      <div class="tile" style="left:95%;top:90%;--w:min(24vw,330px);--r:5deg"><img src="assets/img/glam-drone.jpg" alt=""></div>
     </div>
     <div class="layer" id="L2">
-      <div class="tile icon" style="left:80%;top:20%;--w:min(10vw,120px);--r:8deg"><img src="assets/apps/lull.png" alt=""></div>
+      <div class="tile icon" style="left:63%;top:9%;--w:min(10vw,120px);--r:8deg"><img src="assets/apps/lull.png" alt=""></div>
       <div class="tile" style="left:20%;top:78%;--w:min(18vw,250px);--r:4deg"><img src="assets/img/nac-hall.jpg" alt=""></div>
-      <div class="tile icon" style="left:62%;top:88%;--w:min(8vw,96px);--r:-10deg"><img src="assets/apps/stamped.png" alt=""></div>
-      <div class="tile vinyl" style="left:93%;top:40%;--w:min(13vw,170px);--r:0deg"></div>
+      <div class="tile icon" style="left:76%;top:64%;--w:min(8vw,96px);--r:-10deg"><img src="assets/apps/stamped.png" alt=""></div>
+      <div class="tile vinyl" style="left:5%;top:92%;--w:min(13vw,170px);--r:0deg"></div>
     </div>
     <div class="layer" id="L3">
       <div class="tile icon" style="left:6%;top:52%;--w:min(8vw,100px);--r:-12deg"><img src="assets/apps/bars.png" alt=""></div>
       <div class="tile" style="left:44%;top:8%;--w:min(15vw,200px);--r:-4deg"><img src="assets/img/bbq-portrait.jpg" alt=""></div>
-      <div class="tile icon" style="left:36%;top:94%;--w:min(8vw,100px);--r:9deg"><img src="assets/apps/cinewidge.png" alt=""></div>
+      <div class="tile icon" style="left:20%;top:97%;--w:min(8vw,100px);--r:9deg"><img src="assets/apps/cinewidge.png" alt=""></div>
     </div>
   </div>
   <div class="under" id="under">
