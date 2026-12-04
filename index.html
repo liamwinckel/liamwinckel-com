@@ -34,7 +34,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @keyframes grain{25%{transform:translate(3%,-4%)}50%{transform:translate(-4%,2%)}75%{transform:translate(2%,4%)}}
 
 /* nav */
-nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 24px 16px;mix-blend-mode:difference;color:#fff}
+nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 20px 14px;color:#fff;transition:background .4s,box-shadow .4s}
+nav.solid{background:rgba(13,12,11,.74);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.links a{background:rgba(13,12,11,.55)}
 .mark{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:17px}
 .mark i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-stretch:100%}
 .links{display:flex;gap:6px}
@@ -183,7 +185,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 }
 @media (max-width:520px){.acards{grid-template-columns:1fr}.acard{min-height:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.beat{margin-top:44px}.beathead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.beathead a{color:var(--dim)}.beat .iframely-embed{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);height:142px}
+.beat{margin-top:44px}.beathead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.beathead a{color:var(--dim)}.beatlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.1)}.beatlist a{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"n t p" "n y p";column-gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;text-decoration:none}.beatlist .n{grid-area:n;font-family:var(--mono,monospace);font-size:12px;color:var(--dim)}.beatlist b{grid-area:t;font-size:17px}.beatlist .ty{grid-area:y;font-size:13px;color:var(--dim)}.beatlist .pr{grid-area:p;font-family:var(--mono,monospace);font-size:12px;color:var(--tri)}
+
+@media (max-width:700px){
+  #hero{height:200vh}
+  .sleeve{padding-right:14%}
+  .sleeve .cover{aspect-ratio:auto;min-height:330px;padding:24px;gap:18px}
+  .c-shmi h3{font-size:64px}.c-wink h3{font-size:54px}
+  .beathead{flex-direction:column;align-items:flex-start;gap:6px}
+  .alhead{flex-direction:column;align-items:flex-start;gap:10px}
+  .alhead a{white-space:nowrap}
+  .beatlist .pr{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -306,8 +319,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
   <div class="beat rv" id="beats">
-    <div class="beathead"><div class="mono" style="color:var(--tri)">Featured beat · on BeatStars</div><a class="mono" href="https://www.beatstars.com/winksbeats">All beats ↗</a></div>
-    <div class="iframely-embed"><div class="iframely-responsive" style="height:260px;padding-bottom:0"><a href="https://www.beatstars.com/beat/free-heroes-villains-dark-piano-21-savage-type-beat-13576026" data-iframely-url="//iframely.net/E6fENmzV">Heroes &amp; Villains: dark piano beat on BeatStars</a></div></div>
+    <div class="beathead"><div class="mono" style="color:var(--tri)">Winks Beats · latest on BeatStars</div><a class="mono" href="https://www.beatstars.com/winksbeats">All beats ↗</a></div>
+    <ol class="beatlist"><li><a href="https://www.beatstars.com/winksbeats"><span class="n">01</span><b>Shining</b><span class="ty">24kGoldn type beat</span><span class="pr">$19.99</span></a></li><li><a href="https://www.beatstars.com/winksbeats"><span class="n">02</span><b>Escape</b><span class="ty">Drake x Travis Scott</span><span class="pr">$19.99</span></a></li><li><a href="https://www.beatstars.com/winksbeats"><span class="n">03</span><b>Adore</b><span class="ty">Weeknd type beat</span><span class="pr">$19.99</span></a></li><li><a href="https://www.beatstars.com/winksbeats"><span class="n">04</span><b>Feel Me</b><span class="ty">J. Cole type beat</span><span class="pr">$19.99</span></a></li><li><a href="https://www.beatstars.com/winksbeats"><span class="n">05</span><b>Relentless</b><span class="ty">Drake type beat</span><span class="pr">$19.99</span></a></li><li><a href="https://www.beatstars.com/winksbeats"><span class="n">06</span><b>Into The Grey</b><span class="ty">Kanye West type beat</span><span class="pr">$19.99</span></a></li></ol>
   </div>
 </div></section>
 
@@ -337,6 +350,8 @@ function tick(now) {
   }
   raf = moving ? requestAnimationFrame(tick) : 0; if (!moving) last = 0;
 }
+const navEl = document.querySelector("nav"), navSolid = () => navEl.classList.toggle("solid", scrollY > innerHeight * .6);
+addEventListener("scroll", navSolid, { passive: true }); navSolid();
 const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
 addEventListener("scroll", kick, { passive: true }); addEventListener("resize", () => { scenes.forEach(s => s.cur = null); kick(); });
 addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; kick(); }, { passive: true });
@@ -344,10 +359,11 @@ addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px
 /* hero: the name slides apart to show what's underneath; the work floats past at three depths */
 const L = [$("#L1"), $("#L2"), $("#L3")], t1 = $("#t1"), t2 = $("#t2"), under = $("#under"), hint = $("#hint");
 scenes.push({ el: $("#hero"), fn: p => {
-  const e = eio(seg(p, .05, .6)), W = innerWidth;
-  t1.style.transform = `translate3d(${(-e * W * .62).toFixed(1)}px,0,0)`;
-  t2.style.transform = `translate3d(${(e * W * .62).toFixed(1)}px,0,0)`;
-  under.style.opacity = seg(p, .2, .5).toFixed(3);
+  const W = innerWidth, sm = W < 700, e = eio(seg(p, .05, sm ? .4 : .6));
+  const far = sm ? 1.15 : .62;
+  t1.style.transform = `translate3d(${(-e * W * far).toFixed(1)}px,0,0)`;
+  t2.style.transform = `translate3d(${(e * W * far).toFixed(1)}px,0,0)`;
+  under.style.opacity = (sm ? seg(p, .36, .56) : seg(p, .2, .5)).toFixed(3);
   under.style.transform = `translateY(-50%) scale(${(.9 + seg(p, .2, .6) * .1).toFixed(3)})`;
   hint.style.opacity = (1 - seg(p, 0, .08)).toFixed(3);
   [.4, .8, 1.3].forEach((d, i) => L[i].style.transform = `translate3d(${(px * 30 * d).toFixed(1)}px,${(-p * innerHeight * .7 * d + py * 20 * d).toFixed(1)}px,0) scale(${(1 + p * .25 * d).toFixed(3)})`);
@@ -391,6 +407,5 @@ document.querySelectorAll(".rv,.sleeve").forEach(el => io.observe(el));
 kick();
 })();
 </script>
-<script async src="https://iframely.net/embed.js"></script>
 </body>
 </html>
