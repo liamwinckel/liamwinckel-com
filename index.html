@@ -197,6 +197,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .alhead a{white-space:nowrap}
   .beatlist .pr{font-size:11px}
 }
+@media (max-width:700px){#rooms{height:400vh}.under::before{content:"";position:absolute;left:50%;top:50%;width:120%;height:220%;translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(13,12,11,.92),rgba(13,12,11,.6) 55%,rgba(13,12,11,0));pointer-events:none}}
+.cap{transition:none}
 </style>
 </head>
 <body>
@@ -357,7 +359,7 @@ addEventListener("scroll", kick, { passive: true }); addEventListener("resize", 
 addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; kick(); }, { passive: true });
 
 /* hero: the name slides apart to show what's underneath; the work floats past at three depths */
-const L = [$("#L1"), $("#L2"), $("#L3")], t1 = $("#t1"), t2 = $("#t2"), under = $("#under"), hint = $("#hint");
+const floatEl = document.querySelector("#hero .float"), L = [$("#L1"), $("#L2"), $("#L3")], t1 = $("#t1"), t2 = $("#t2"), under = $("#under"), hint = $("#hint");
 scenes.push({ el: $("#hero"), fn: p => {
   const W = innerWidth, sm = W < 700, e = eio(seg(p, .05, sm ? .4 : .6));
   const far = sm ? 1.15 : .62;
@@ -366,25 +368,28 @@ scenes.push({ el: $("#hero"), fn: p => {
   under.style.opacity = (sm ? seg(p, .36, .56) : seg(p, .2, .5)).toFixed(3);
   under.style.transform = `translateY(-50%) scale(${(.9 + seg(p, .2, .6) * .1).toFixed(3)})`;
   hint.style.opacity = (1 - seg(p, 0, .08)).toFixed(3);
+  floatEl.style.opacity = sm ? (1 - seg(p, .28, .48) * .8).toFixed(3) : 1;
   [.4, .8, 1.3].forEach((d, i) => L[i].style.transform = `translate3d(${(px * 30 * d).toFixed(1)}px,${(-p * innerHeight * .7 * d + py * 20 * d).toFixed(1)}px,0) scale(${(1 + p * .25 * d).toFixed(3)})`);
 }});
 
 /* rooms: the camera flies through three screens */
-const stage = $("#roomStage"), rooms = [...document.querySelectorAll(".room")], words = rooms.map(r => r.querySelector(".bigword"));
+const stage = $("#roomStage"), rooms = [...document.querySelectorAll(".room")], words = rooms.map(r => r.querySelector(".bigword")), caps = rooms.map(r => r.querySelector(".cap"));
 let liveIdx = -1;
 scenes.push({ el: $("#rooms"), fn: p => {
   const n = rooms.length, f = p * n - .15;                       // f: which room we're at
   rooms.forEach((r, i) => {
     const t = f - i;                                               // <0 approaching, 0 settled, >0 flying through
-    let s, o;
-    if (t < 0) { s = Math.max(.3, 1 + t * .7); o = seg(t, -1.35, -.95); }
-    else { s = 1 + Math.pow(seg(t, .3, 1), 2.2) * 6; o = 1 - seg(t, .55, .95); }
+    const last = i === n - 1, tt = last ? Math.min(t, 0) : t;     // the last room stays put and scrolls away
+    let s, o, co;
+    if (tt < 0) { s = Math.max(.3, 1 + tt * .7); o = seg(tt, -.75, -.4); co = seg(tt, -.3, -.08); }
+    else { s = 1 + Math.pow(seg(tt, .2, 1), 2.2) * 6; o = 1 - seg(tt, .12, .42); co = 1 - seg(tt, 0, .14); }
+    caps[i].style.opacity = co.toFixed(3);
     r.style.opacity = o.toFixed(3);
     r.style.transform = `translate3d(0,0,0) scale(${s.toFixed(4)})`;
     r.style.zIndex = 10 - i;
-    words[i].style.transform = `translate(-50%,-50%) translate3d(${(-t * innerWidth * .25).toFixed(1)}px,0,0) scale(${(1 / Math.max(.4, s) * .9).toFixed(3)})`;
+    words[i].style.transform = `translate(-50%,-50%) translate3d(${(-tt * innerWidth * .25).toFixed(1)}px,0,0) scale(${(1 / Math.max(.4, s) * .9).toFixed(3)})`;
   });
-  const idx = clamp(Math.round(f), 0, n - 1);
+  const idx = clamp(Math.round(f + .2), 0, n - 1);
   if (idx !== liveIdx) { liveIdx = idx; stage.style.background = rooms[idx].dataset.bg; rooms.forEach((r, i) => r.classList.toggle("live", i === idx)); }
 }});
 const vid = document.querySelector("#rooms video");
