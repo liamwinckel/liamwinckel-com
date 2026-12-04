@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liam Winckel · Links</title>
+<meta name="description" content="Films, apps and music from Liam Winckel. Trifocal Media, four little iPhone apps, Yung Shmi and Winks Beats.">
+<meta name="theme-color" content="#0d0c0b">
+<meta property="og:title" content="Liam Winckel · Links">
+<meta property="og:description" content="Video · Photo · Sound. Films, apps and music from Ottawa.">
+<meta property="og:image" content="https://liamwinckel.com/assets/img/on-set.jpg">
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"JB";src:url(/assets/fonts/jbmono.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Serif";src:url(/assets/fonts/instrument-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--bg:#0d0c0b;--ink:#f3ede4;--dim:rgba(243,237,228,.56);--line:rgba(243,237,228,.1);--tri:#ff5a1f;--app:#ffcc33;--mus:#c6f23a;--pho:#7ab8ff;--imdb:#f5c518}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100svh;color:var(--ink);font-family:"Archivo",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mono{font-family:"JB",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.serif{font-family:"Serif",Georgia,serif;font-style:italic;font-weight:400}
+
+/* moving light behind everything */
+.aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.55}
+.aura i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:-6%;top:-4%;background:radial-gradient(closest-side,rgba(255,90,31,.55),transparent)}
+.aura i:nth-child(2){right:-8%;top:20%;background:radial-gradient(closest-side,rgba(255,204,51,.32),transparent);animation-duration:27s;animation-delay:-8s}
+.aura i:nth-child(3){left:10%;bottom:-10%;background:radial-gradient(closest-side,rgba(198,242,58,.3),transparent);animation-duration:31s;animation-delay:-14s}
+@keyframes drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+main{position:relative;z-index:2;width:min(520px,100%);margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px max(40px,env(safe-area-inset-bottom))}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.top a,.top button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;font-size:10px!important;letter-spacing:.14em!important;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);font:inherit;cursor:pointer;transition:color .3s,border-color .3s}
+.top a:hover,.top button:hover{color:var(--ink);border-color:rgba(243,237,228,.3)}
+.top svg{width:13px;height:13px}
+
+/* who */
+.who{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.av{position:relative;width:86px;height:86px;border-radius:50%}
+.av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from var(--a,0deg),var(--tri),var(--app),var(--mus),var(--pho),var(--tri));animation:spin 6s linear infinite;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.av img,.av b{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;object-fit:cover;background:#1b1917}
+.av b{display:grid;place-items:center;font-weight:800;font-stretch:125%;font-size:24px;letter-spacing:-.02em}
+.av .live{position:absolute;right:2px;bottom:4px;width:16px;height:16px;border-radius:50%;background:var(--mus);border:3px solid var(--bg);box-shadow:0 0 0 0 rgba(198,242,58,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(198,242,58,0)}100%{box-shadow:0 0 0 0 rgba(198,242,58,0)}}
+h1{font-weight:800;font-stretch:118%;font-size:clamp(34px,10vw,46px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+.tag{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 10px;color:var(--dim)}
+.tag span{display:inline-flex;align-items:center;gap:6px}
+.tag span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+
+/* readout */
+.ro{position:relative;margin:26px 0 22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.ro-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--dim)}
+.ro-h .rec{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.ro-h .rec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.ro-rows{padding:6px 16px 4px}
+.ro-row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);min-height:40px}
+.ro-row:last-child{border-bottom:0}
+.ro-row .k{color:var(--dim)}
+.ro-row .v{font-family:"JB",monospace;font-size:12.5px;line-height:1.45;letter-spacing:.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ro-row{min-height:58px}
+.ro-row .v em{font-style:normal;color:var(--c,var(--ink))}
+.ro-row .x{color:var(--dim);font-size:10px}
+.wave{display:flex;align-items:flex-end;gap:2px;height:16px}
+.wave i{width:3px;border-radius:1px;background:var(--mus);height:30%;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{to{height:100%}}
+.ro-f{display:flex;gap:6px;padding:10px 16px 14px}
+.ro-f i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.ro-f i b{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.ro-f i.done b{transform:none}
+.ro-f i.on b{animation:fill var(--d,5s) linear forwards}
+@keyframes fill{to{transform:none}}
+
+/* links */
+.lk{display:grid;gap:10px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 16px 16px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);overflow:hidden;isolation:isolate;
+  opacity:0;transform:translateY(14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
+.card.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl)}
+@keyframes rise{to{opacity:1;transform:none}}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--c) 22%,transparent) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover,.card:focus-visible{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.card:hover::before{transform:translateX(100%)}
+.card:active{transform:scale(.985)}
+.ix{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);overflow:hidden;flex:none}
+.ix svg{width:22px;height:22px}
+.ix img{width:100%;height:100%;object-fit:cover}
+.card .t{min-width:0}
+.card:not(.big):not(:has(.ix)){grid-template-columns:1fr auto;padding-left:18px}
+.card .t small{display:block;color:var(--dim);margin-bottom:3px}
+.card .t b{display:block;font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.card .t span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--dim)}
+.card .go{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:transform .35s,background .35s,color .35s}
+.card .go svg{width:12px;height:12px}
+.card:hover .go{transform:rotate(-45deg);background:var(--c);color:#0d0c0b;border-color:transparent}
+/* feature card with a picture */
+.card.big{grid-template-columns:1fr;padding:0;gap:0}
+.card.big .pic{position:relative;height:150px;overflow:hidden}
+.card.big .pic img,.card.big .pic video{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card.big:hover .pic img,.card.big:hover .pic video{transform:scale(1.1)}
+.card.big .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,.85))}
+.card.big .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 16px 16px}
+.card.big .chip{position:absolute;left:14px;top:14px;z-index:2;padding:6px 10px;border-radius:99px;background:rgba(13,12,11,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--c)}
+/* apps strip */
+.icons{display:flex;gap:7px;margin-top:9px}
+.icons img{width:30px;height:30px;border-radius:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover .icons img{transform:translateY(-3px)}
+.card:hover .icons img:nth-child(2){transition-delay:.04s}.card:hover .icons img:nth-child(3){transition-delay:.08s}.card:hover .icons img:nth-child(4){transition-delay:.12s}
+/* split music card */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split .card{grid-template-columns:1fr;gap:10px;padding:16px}
+.split .card .go{position:absolute;right:12px;top:12px}
+.split .card .ix{width:40px;height:40px}
+
+/* socials */
+.soc{margin-top:26px}
+.soc-h{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:12px;padding:0 4px}
+.soc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.soc-g a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 14px;border-radius:16px;line-height:1.2;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;font-weight:600;transition:background .3s,border-color .3s,transform .3s}
+.soc-g a:hover{background:rgba(255,255,255,.08);border-color:rgba(243,237,228,.25);transform:translateY(-2px)}
+.soc-g svg{width:18px;height:18px;grid-row:span 2}
+.soc-g a small{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"JB",monospace;font-size:11px;font-weight:500;color:var(--dim);letter-spacing:.02em}
+
+footer{margin-top:34px;display:flex;justify-content:space-between;align-items:center;color:var(--dim);padding:0 4px}
+footer a:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:9;transform:translate(-50%,20px);opacity:0;padding:11px 16px;border-radius:99px;background:var(--ink);color:#0d0c0b;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+@media (max-width:380px){.ro-row{grid-template-columns:74px 1fr auto}.split{grid-template-columns:1fr}.card .t b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <div class="top">
+    <a class="mono" href="/"><svg viewBox="0 0 12 12"><path d="M8 2 4 6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>liamwinckel.com</a>
+    <button class="mono" id="share" type="button"><svg viewBox="0 0 12 12"><path d="M6 1v7M3.5 3.5 6 1l2.5 2.5M2 6.5V10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+  </div>
+
+  <section class="who">
+    <div class="av"><b>LW</b><img id="avatar" alt="Liam Winckel" hidden><span class="live" title="Available for work"></span></div>
+    <div>
+      <h1>Liam<br>Winckel</h1>
+      <div class="tag mono"><span style="--c:var(--tri)">Video</span><span style="--c:var(--pho)">Photo</span><span style="--c:var(--mus)">Sound</span></div>
+    </div>
+  </section>
+
+  <section class="ro" aria-label="Status">
+    <div class="ro-h mono"><span class="rec"><i></i>Live</span><span id="clock">Ottawa · --:--</span></div>
+    <div class="ro-rows" id="rows"></div>
+    <div class="ro-f" id="pips"></div>
+  </section>
+
+  <nav class="lk" id="links" aria-label="Links"></nav>
+
+  <section class="soc" id="socWrap">
+    <div class="soc-h mono"><span>Follow along</span><span id="socCount"></span></div>
+    <div class="soc-g" id="socials"></div>
+  </section>
+
+  <footer class="mono"><span>© <span id="yr"></span> Liam Winckel</span><a href="mailto:support@liamwinckel.com">Say hi ↗</a></footer>
+</main>
+<div class="toast mono" id="toast">Link copied</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE. Everything on this page comes from these lists.
+   ---------------------------------------------------------------------
+   SOCIALS: add, remove or reorder channels. Leave url empty ("") to hide one.
+     platform: instagram, youtube, tiktok, facebook, linkedin, x, threads,
+               spotify, soundcloud, apple-music, suno, beatstars, imdb, vimeo,
+               email, website (anything else gets a plain link icon)
+   READOUT:  the lines that cycle in the live panel.
+   AVATAR:   a photo of you (path or URL). Leave "" to show the LW monogram.
+   ===================================================================== */
+const AVATAR = "https://ugc.production.linktr.ee/f352e3ce-4cf3-4de0-b69e-b6c0a03e3b31_linktree-cropped-23399E7E-9D2B-4261-B991-2E15D3E8EA55.jpeg?io=true&size=avatar-v3_0";
+
+const SOCIALS = [
+  { platform: "instagram", label: "Photography", handle: "@liamw.photo", url: "https://www.instagram.com/liamw.photo" },
+  { platform: "instagram", label: "Instagram",   handle: "@yourhandle",  url: "" },
+  { platform: "youtube",   label: "YouTube",     handle: "@yourchannel", url: "" },
+  { platform: "linkedin",  label: "LinkedIn",    handle: "Liam Winckel", url: "" },
+  { platform: "facebook",  label: "Facebook",    handle: "Liam Winckel", url: "" },
+  { platform: "tiktok",    label: "TikTok",      handle: "@yourhandle",  url: "" },
+  { platform: "suno",      label: "Yung Shmi",   handle: "@yungshmi",    url: "https://suno.com/@yungshmi" },
+  { platform: "beatstars", label: "Winks Beats", handle: "@winksbeats",  url: "https://www.beatstars.com/winksbeats" },
+  { platform: "youtube",   label: "Winks Beats", handle: "@winksbeats",  url: "https://www.youtube.com/@winksbeats" },
+  { platform: "imdb",      label: "IMDb",        handle: "nm10995056",   url: "https://www.imdb.com/name/nm10995056/" },
+];
+
+const READOUT = [
+  { k: "Now",      v: "Booking <em>brand films</em> & drone for spring", c: "var(--tri)" },
+  { k: "Shipped",  v: "<em>CineWidget 1.1</em>: 14 frames, 9 screens",  c: "var(--app)" },
+  { k: "New beat", v: "<em>Shining</em> · 24kGoldn type beat",           c: "var(--mus)", wave: true },
+  { k: "Album",    v: "<em>Doom Scroll</em> by Yung Shmi, 16 songs",     c: "var(--mus)" },
+  { k: "Coming",   v: "<em>Lull 1.2</em>: AR, iPad, TV and Watch",       c: "var(--app)" },
+];
+/* ================================ end of edit area ================================ */
+
+const LINKS = [
+  { big: true, c: "var(--tri)", chip: "01 · Business", title: "Trifocal Media", sub: "Video, design, social and ads for businesses across North America.", url: "https://www.trifocalmedia.com", video: "/assets/img/reel.mp4", poster: "/assets/img/reel.jpg" },
+  { c: "var(--app)", kicker: "02 · Apps", title: "Four little iPhone apps", sub: "Lull, Bars, Stamped and CineWidget.", url: "https://app.liamwinckel.com", icons: ["lull", "bars", "stamped", "cinewidge"] },
+  { split: [
+    { c: "var(--mus)", kicker: "03 · Songs", title: "Yung Shmi", sub: "Doom Scroll, out now", url: "https://suno.com/@yungshmi", icon: "suno" },
+    { c: "var(--tri)", kicker: "04 · Beats", title: "Winks Beats", sub: "Beats for sale", url: "https://www.beatstars.com/winksbeats", icon: "beatstars" } ] },
+  { c: "var(--pho)", kicker: "05 · Photography", title: "liamw.photo", sub: "Stills on Instagram.", url: "https://www.instagram.com/liamw.photo", icon: "instagram" },
+  { c: "var(--imdb)", kicker: "06 · Credits", title: "IMDb", sub: "Film and TV credits.", url: "https://www.imdb.com/name/nm10995056/", icon: "imdb" },
+  { c: "var(--ink)", kicker: "07 · Website", title: "liamwinckel.com", sub: "Everything in one place.", url: "/", icon: "website" },
+];
+
+const I = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.9-.5-4-1.2V15a6 6 0 1 1-6-6v3.1a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.8v2.3H8v3h2.5V21z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.4 0 3.8 2.2 3.8 5.1V21h-3v-6.1c0-1.4 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L5 21H1.8l7.5-8.6L1.5 3H8l4.5 5.7zm-1.1 16.2h1.8L7.4 4.7H5.5z"/></svg>',
+  threads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 8.5C16 5.8 14 4 11.6 4 7.5 4 5 7.4 5 12s2.5 8 6.6 8c3.3 0 5.9-2 5.9-4.8 0-3.6-4-4.5-6.5-3.8-2 .6-2.4 3.4.3 3.6 3 .2 3.8-2.4 3.5-6"/></svg>',
+  spotify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M7.5 9.4c3-1 6.6-.7 9.2.8M8 12.6c2.4-.7 5.2-.4 7.3.8M8.6 15.6c1.8-.5 3.8-.3 5.4.6"/></svg>',
+  soundcloud: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M11 8.5v9h7.5a3.5 3.5 0 0 0 .5-7 5 5 0 0 0-8-2zM9 9.5h1v8H9zm-2 1h1v7H7zm-2 1.5h1v5.5H5zm-2 1.5h1v4H3z"/></svg>',
+  "apple-music": '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3v12.5a3 3 0 1 1-2-2.8V7.6l-8 1.7V18a3 3 0 1 1-2-2.8V5.5z"/></svg>',
+  suno: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>',
+  beatstars: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.6l-5.8 3.5 1.6-6.5-5.1-4.4 6.7-.5z"/></svg>',
+  imdb: '<svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.5" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-family="Archivo,Arial" font-weight="900" font-size="8" fill="#0d0c0b">IMDb</text></svg>',
+  vimeo: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 7.4c-.1 1.9-1.4 4.4-3.9 7.6C15 18.3 12.8 20 11 20c-1.1 0-2-1-2.8-3.1L6.7 11C6.1 9 5.5 8 4.9 8c-.1 0-.6.3-1.4.9L2.6 7.7l2.7-2.4c1.2-1 2.1-1.6 2.7-1.6 1.4-.1 2.3.9 2.6 2.9.4 2.2.6 3.6.8 4.1.4 1.8.9 2.7 1.3 2.7.4 0 .9-.6 1.6-1.8.7-1.1 1.1-2 1.1-2.6.1-1-.3-1.5-1.1-1.5-.4 0-.8.1-1.2.3.8-2.6 2.3-3.9 4.5-3.8 1.7 0 2.5 1.1 2.4 3.4z"/></svg>',
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+  website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  arrow: '<svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* avatar */
+if (AVATAR) { const im = $("#avatar"); im.onload = () => { im.hidden = false; }; im.src = AVATAR; }
+
+/* links */
+let n = 0;
+const card = l => `<a class="card" href="${l.url}"${ext(l.url)} style="--c:${l.c};--dl:${(n++) * 70 + 260}ms">
+  <span class="ix">${I[l.icon] || ""}</span>
+  <span class="t"><small class="mono">${l.kicker}</small><b>${l.title}</b>${l.sub ? `<span>${l.sub}</span>` : ""}${l.icons ? `<span class="icons">${l.icons.map(i => `<img src="/assets/apps/${i}.png" alt="">`).join("")}</span>` : ""}</span>
+  <span class="go">${I.arrow}</span></a>`;
+$("#links").innerHTML = LINKS.map(l => {
+  if (l.big) return `<a class="card big" href="${l.url}"${ext(l.url)} style="--c:${l.c};--dl:${(n++) * 70 + 260}ms">
+    <span class="pic"><span class="chip mono">${l.chip}</span><video src="${l.video}" poster="${l.poster}" muted loop playsinline autoplay preload="metadata"></video></span>
+    <span class="row"><span class="t"><b>${l.title}</b><span>${l.sub}</span></span><span class="go">${I.arrow}</span></span></a>`;
+  if (l.split) return `<div class="split">${l.split.map(card).join("")}</div>`;
+  if (!l.icon && l.icons) l.icon = "";
+  return card(l);
+}).join("");
+// the apps card leads with the CineWidget icon instead of an empty badge
+document.querySelectorAll(".card .ix:empty").forEach(e => e.remove());
+requestAnimationFrame(() => document.querySelectorAll(".card").forEach(c => c.classList.add("in")));
+
+/* socials */
+const live = SOCIALS.filter(s => s.url);
+$("#socials").innerHTML = live.map(s => `<a href="${s.url}"${ext(s.url)} aria-label="${s.label} ${s.handle || ""}">${I[s.platform] || I.link}${s.label}${s.handle ? `<small>${s.handle}</small>` : ""}</a>`).join("");
+$("#socCount").textContent = live.length + " channels";
+if (!live.length) $("#socWrap").hidden = true;
+
+/* clock */
+const clock = () => { const t = new Date().toLocaleTimeString("en-CA", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Toronto" }); $("#clock").textContent = "Ottawa · " + t + " ET"; };
+clock(); setInterval(clock, 15000);
+$("#yr").textContent = new Date().getFullYear();
+
+/* the readout: three rows decode in, then cycle through the list one row at a time */
+const GLYPHS = "ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
+function decode(el, html, dur = 700) {
+  const tmp = document.createElement("div"); tmp.innerHTML = html; const plain = tmp.textContent;
+  if (reduce) { el.innerHTML = html; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / dur), k = Math.floor(plain.length * p);
+    if (p >= 1) { el.innerHTML = html; return; }
+    let s = plain.slice(0, k); for (let i = k; i < Math.min(plain.length, k + 8); i++) s += plain[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    el.textContent = s; requestAnimationFrame(f); })(t0);
+}
+const SHOW = 3, rowsEl = $("#rows"), pips = $("#pips");
+rowsEl.innerHTML = Array.from({ length: SHOW }, () => `<div class="ro-row mono"><span class="k"></span><span class="v"></span><span class="x"></span></div>`).join("");
+pips.innerHTML = READOUT.map(() => "<i><b></b></i>").join("");
+const rowEls = [...rowsEl.children];
+const fill = (row, item, d) => {
+  row.style.setProperty("--c", item.c || "var(--ink)");
+  decode(row.querySelector(".k"), item.k.toUpperCase(), 380);
+  setTimeout(() => decode(row.querySelector(".v"), item.v, d), 120);
+  row.querySelector(".x").innerHTML = item.wave ? `<span class="wave">${[.2, .5, .1, .7, .3, .9, .4].map(dl => `<i style="animation-delay:-${dl}s"></i>`).join("")}</span>` : "";
+};
+let head = 0;
+rowEls.forEach((r, i) => setTimeout(() => fill(r, READOUT[i % READOUT.length], 800), 300 + i * 260));
+const HOLD = 3200;
+function setPips() { [...pips.children].forEach((p, i) => { p.className = i < head ? "done" : i === head ? "on" : ""; p.style.setProperty("--d", HOLD + "ms"); const b = p.firstChild; b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; }); }
+setPips();
+setInterval(() => {
+  if (document.hidden) return;
+  head = (head + 1) % READOUT.length;
+  // newest line drops in at the top, the rest shift down
+  for (let i = SHOW - 1; i >= 0; i--) { const item = READOUT[(head + i) % READOUT.length]; setTimeout(() => fill(rowEls[i], item, i ? 420 : 900), (SHOW - 1 - i) * 90); }
+  setPips();
+}, HOLD);
+
+/* share */
+$("#share").addEventListener("click", async () => {
+  const data = { title: "Liam Winckel", text: "Films, apps and music", url: location.href };
+  try { if (navigator.share) { await navigator.share(data); return; } await navigator.clipboard.writeText(location.href); } catch (e) { if (e.name === "AbortError") return; }
+  const t = $("#toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800);
+});
+</script>
+</body>
+</html>
