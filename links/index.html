@@ -199,7 +199,7 @@ const SOCIALS = [
 
 const READOUT = [
   { k: "Now",      v: "Booking <em>brand films</em> & drone for spring", c: "var(--tri)" },
-  { k: "Shipped",  v: "<em>CineWidget 1.1</em>: 14 frames, 9 screens",  c: "var(--app)" },
+  { k: "Shipped",  v: "<em>KeepStrip 1.1</em>: 14 frames, 9 screens",  c: "var(--app)" },
   { k: "New beat", v: "<em>Shining</em> · 24kGoldn type beat",           c: "var(--mus)", wave: true },
   { k: "Album",    v: "<em>Doom Scroll</em> by Yung Shmi, 16 songs",     c: "var(--mus)" },
   { k: "Coming",   v: "<em>Lull 1.2</em>: AR, iPad, TV and Watch",       c: "var(--app)" },
@@ -208,7 +208,7 @@ const READOUT = [
 
 const LINKS = [
   { big: true, c: "var(--tri)", chip: "01 · Business", title: "Trifocal Media", sub: "Video, design, social and ads for businesses across North America.", url: "https://www.trifocalmedia.com", video: "/assets/img/reel.mp4?v=2", poster: "/assets/img/reel.jpg?v=2" },
-  { c: "var(--app)", kicker: "02 · Apps", title: "Four little iPhone apps", sub: "Lull, Bars, Stamped and CineWidget.", url: "https://app.liamwinckel.com", icons: ["lull", "bars", "stamped", "cinewidge"] },
+  { c: "var(--app)", kicker: "02 · Apps", title: "Four little iPhone apps", sub: "Lull, Bars, Stamped and KeepStrip.", url: "https://app.liamwinckel.com", icons: ["lull", "bars", "stamped", "cinewidge"] },
   { split: [
     { c: "var(--mus)", kicker: "03 · Songs", title: "Yung Shmi", sub: "Doom Scroll, out now", url: "https://suno.com/@yungshmi", icon: "suno" },
     { c: "var(--tri)", kicker: "04 · Beats", title: "Winks Beats", sub: "Beats for sale", url: "https://www.beatstars.com/winksbeats", icon: "beatstars" } ] },
@@ -258,7 +258,7 @@ $("#links").innerHTML = LINKS.map(l => {
   if (!l.icon && l.icons) l.icon = "";
   return card(l);
 }).join("");
-// the apps card leads with the CineWidget icon instead of an empty badge
+// the apps card leads with the KeepStrip icon instead of an empty badge
 document.querySelectorAll(".card .ix:empty").forEach(e => e.remove());
 requestAnimationFrame(() => document.querySelectorAll(".card").forEach(c => c.classList.add("in")));
 
