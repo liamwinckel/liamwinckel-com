@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Liam Winckel: films, apps and music</title>
-<meta name="description" content="Liam Winckel makes films and marketing with Trifocal Media, iPhone apps like Lull, Bars, Stamped and KeepStrip, and music as Winks.">
+<meta name="description" content="Liam Winckel makes films and marketing with Trifocal Media, iPhone and Mac apps like Lull, Bars, KeepStrip, Ounce and Tempo, and music as Winks.">
 <meta property="og:title" content="Liam Winckel">
 <meta property="og:description" content="Films with Trifocal Media. iPhone apps. Songs and beats.">
 <meta property="og:image" content="https://liamwinckel.com/assets/img/reel.jpg?v=2">
@@ -77,9 +77,9 @@ nav.solid{background:rgba(13,12,11,.74);-webkit-backdrop-filter:blur(18px) satur
 .cap h2{font-size:clamp(28px,3.4vw,46px);font-stretch:125%}
 .cap a{color:var(--c)}
 .cap .mono{color:var(--dim)}
-.appsgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4%;padding:10% 9%;align-items:center;background:radial-gradient(80% 90% at 50% 40%,#2a2410,#0f0d07)}
+.appsgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4% 6%;padding:6% 12%;align-content:center;align-items:center;background:radial-gradient(80% 90% at 50% 40%,#2a2410,#0f0d07)}
 .appsgrid div{text-align:center;animation:bob 4s ease-in-out infinite alternate}
-.appsgrid div:nth-child(2){animation-delay:-1s}.appsgrid div:nth-child(3){animation-delay:-2s}.appsgrid div:nth-child(4){animation-delay:-3s}
+.appsgrid div:nth-child(4n+2){animation-delay:-1s}.appsgrid div:nth-child(4n+3){animation-delay:-2s}.appsgrid div:nth-child(4n){animation-delay:-3s}
 .appsgrid img{width:100%;border-radius:23%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .appsgrid b{display:block;margin-top:12px;font-size:clamp(12px,1.4vw,18px);font-weight:700}
 @keyframes bob{to{transform:translateY(-8%)}}
@@ -244,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
   <div class="room" data-bg="#151204" style="--glow:rgba(255,210,63,.22);--c:var(--app)">
     <div class="bigword">APPS</div>
-    <div class="screen"><div class="clip"><div class="appsgrid"><div><img src="assets/apps/lull.png" alt=""><b>Lull</b></div><div><img src="assets/apps/bars.png" alt=""><b>Bars</b></div><div><img src="assets/apps/stamped.png" alt=""><b>Stamped</b></div><div><img src="assets/apps/cinewidge.png" alt=""><b>KeepStrip</b></div></div></div>
+    <div class="screen"><div class="clip"><div class="appsgrid"><div><img src="assets/apps/lull.png" alt=""><b>Lull</b></div><div><img src="assets/apps/bars.png" alt=""><b>Bars</b></div><div><img src="assets/apps/stamped.png" alt=""><b>Stamped</b></div><div><img src="assets/apps/cinewidge.png" alt=""><b>KeepStrip</b></div><div><img src="assets/apps/ounce.png" alt=""><b>Ounce</b></div><div><img src="assets/apps/tempo.png" alt=""><b>Tempo</b></div><div><img src="assets/apps/starcross.png" alt=""><b>Starcross</b></div><div><img src="assets/apps/candor.png" alt=""><b>Candor</b></div></div></div>
       <div class="cap"><div><div class="mono">02 · For iPhone</div><h2>Four little apps</h2></div><a class="mono" href="#apps">Enter ↓</a></div></div>
   </div>
   <div class="room" data-bg="#0b1104" style="--glow:rgba(198,255,61,.2);--c:var(--mus)">
@@ -279,12 +279,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="sec" id="apps"><div class="wrap">
   <div class="kicker mono rv"><b>02</b>Apps</div>
   <h2 class="rv">Little apps,<br><span class="serif">made with care.</span></h2>
-  <p class="lead rv">Things I wanted on my own iPhone, designed and built from the first pixel to the App Store.</p>
+  <p class="lead rv">Things I wanted on my own iPhone and Mac, designed and built from the first pixel to the App Store.</p>
   <div class="acards">
     <a class="acard rv" href="https://app.liamwinckel.com/lull/" style="--bgc:#2a0d14;--fg:#ffe1cf"><span class="st">On the App Store</span><img src="assets/apps/lull.png" alt=""><h3>Lull</h3><p>A lava lamp you can touch, for slowing down.</p><span class="go">Explore →</span></a>
     <a class="acard rv" href="https://app.liamwinckel.com/bars/" style="--bgc:#ffd60a;--fg:#121212"><span class="st" style="background:rgba(0,0,0,.1)">On the App Store</span><img src="assets/apps/bars.png" alt=""><h3>Bars</h3><p>A workout log that helps you improve, one bar at a time.</p><span class="go">Explore →</span></a>
     <a class="acard rv" href="https://app.liamwinckel.com/stamped/" style="--bgc:#0f2a5c;--fg:#f6f1e7"><span class="st">Coming soon</span><img src="assets/apps/stamped.png" alt=""><h3>Stamped</h3><p>A travel journal for remembering where you've been.</p><span class="go">Explore →</span></a>
     <a class="acard rv" href="https://app.liamwinckel.com/keepstrip/" style="--bgc:#1c120b;--fg:#ffe7c9"><span class="st">On the App Store</span><img src="assets/apps/cinewidge.png" alt=""><h3>KeepStrip</h3><p>Your photos on film, running on your Home Screen.</p><span class="go">Explore →</span></a>
+    <a class="acard rv" href="https://app.liamwinckel.com/ounce/" style="--bgc:#0b0b0c;--fg:#fff"><span class="st">Coming soon</span><img src="assets/apps/ounce.png" alt=""><h3>Ounce</h3><p>A calorie and macro tracker fast enough to actually use.</p><span class="go">Explore →</span></a>
+    <a class="acard rv" href="https://app.liamwinckel.com/tempo/" style="--bgc:#1c1a10;--fg:#ffe98a"><span class="st">Coming soon</span><img src="assets/apps/tempo.png" alt=""><h3>Tempo</h3><p>Your whole day on one line, with a focus timer built in.</p><span class="go">Explore →</span></a>
+    <a class="acard rv" href="https://app.liamwinckel.com/starcross/" style="--bgc:#121852;--fg:#ffe2c2"><span class="st">Coming soon</span><img src="assets/apps/starcross.png" alt=""><h3>Starcross</h3><p>Find the nights you're both free, and a spot between you.</p><span class="go">Explore →</span></a>
+    <a class="acard rv" href="https://app.liamwinckel.com/candor/" style="--bgc:#0d1a1a;--fg:#c9fff4"><span class="st">Coming soon · Mac</span><img src="assets/apps/candor.png" alt=""><h3>Candor</h3><p>See what your Mac is really doing, in plain English.</p><span class="go">Explore →</span></a>
   </div>
   <a class="btn ghost rv" href="https://app.liamwinckel.com/">All apps ↗</a>
 </div></section>

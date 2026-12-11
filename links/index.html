@@ -86,6 +86,7 @@ h1{margin-top:18px;font-size:34px;font-weight:800;font-stretch:88%;letter-spacin
 .store:hover{opacity:.9}
 .store:active{transform:scale(.95)}
 .store svg{width:13px;height:16px}
+.store.soon{background:transparent;color:var(--dim);box-shadow:inset 0 0 0 1px rgba(243,237,228,.2);font-weight:600}
 .app .socs{grid-column:2/4}
 
 /* quiet rows */
@@ -177,6 +178,15 @@ const APPS = [
   { name: "Lull", line: "Lava lamp & calm", icon: "/assets/img/apps/lull.png",
     store: "https://apps.apple.com/app/id6841068147", page: "https://app.liamwinckel.com/lull/",
     instagram: "lulllavalamp.app", facebook: "1519420564583806", tiktok: "" },
+  // Coming soon: leave store empty until it's live, then paste its App Store link
+  { name: "Ounce", line: "Calorie & macro tracker", icon: "/assets/img/apps/ounce.png",
+    store: "", page: "https://app.liamwinckel.com/ounce/", instagram: "", facebook: "", tiktok: "" },
+  { name: "Tempo", line: "Visual day planner", icon: "/assets/img/apps/tempo.png",
+    store: "", page: "https://app.liamwinckel.com/tempo/", instagram: "", facebook: "", tiktok: "" },
+  { name: "Starcross", line: "Date nights for couples", icon: "/assets/img/apps/starcross.png",
+    store: "", page: "https://app.liamwinckel.com/starcross/", instagram: "", facebook: "", tiktok: "" },
+  { name: "Candor", line: "Mac cleaner & privacy check", icon: "/assets/img/apps/candor.png",
+    store: "", page: "https://app.liamwinckel.com/candor/", instagram: "", facebook: "", tiktok: "" },
 ];
 
 const MUSIC = [
@@ -223,7 +233,7 @@ $("#marketing").innerHTML = `<div class="mk">
 $("#apps").innerHTML = APPS.map(a => `<div class="app">
   <a class="icon" href="${a.page}" ${ext}><img src="${a.icon}" alt="" loading="lazy"></a>
   <div class="t"><b>${a.name}</b><small>${a.line}</small></div>
-  <a class="store" href="${a.store}" ${ext} aria-label="${a.name} on the App Store">${ICON.apple}App Store</a>
+  ${a.store ? `<a class="store" href="${a.store}" ${ext} aria-label="${a.name} on the App Store">${ICON.apple}App Store</a>` : `<a class="store soon" href="${a.page}" ${ext} aria-label="${a.name}: coming soon">Coming soon</a>`}
   <div class="socs">${socs(a, a.name)}<a href="${a.page}" ${ext} aria-label="${a.name} website">${ICON.globe}</a></div>
 </div>`).join("");
 
