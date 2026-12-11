@@ -128,7 +128,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none}}
 @media (max-width:360px){.app{grid-template-columns:auto 1fr}.app .store{grid-column:2}.app .socs{grid-column:2}}
 </style>
-</head>
+<style>picture.ic{display:contents}</style></head>
 <body>
 <main>
   <div class="top">
@@ -172,16 +172,16 @@ const APPS = [
   { name: "KeepStrip", line: "Live film widgets", icon: "/assets/img/apps/keepstrip.png",
     store: "https://apps.apple.com/app/id6841539859", page: "https://app.liamwinckel.com/keepstrip/",
     instagram: "keepstrip.app", facebook: "1549143488276083", tiktok: "keepstrip.app" },
-  { name: "Bars", line: "Workout tracker", icon: "/assets/img/apps/bars.png",
+  { name: "Bars", line: "Workout tracker", icon: "/assets/img/apps/bars.png", dark: "/assets/img/apps/bars-dark.png",
     store: "https://apps.apple.com/app/id6841139055", page: "https://app.liamwinckel.com/bars/",
     instagram: "barsworkout.app", facebook: "1482021411665263", tiktok: "barsworkoutapp" },
   { name: "Lull", line: "Lava lamp & calm", icon: "/assets/img/apps/lull.png",
     store: "https://apps.apple.com/app/id6841068147", page: "https://app.liamwinckel.com/lull/",
     instagram: "lulllavalamp.app", facebook: "1519420564583806", tiktok: "" },
   // Coming soon: leave store empty until it's live, then paste its App Store link
-  { name: "Ounce", line: "Calorie & macro tracker", icon: "/assets/img/apps/ounce.png",
+  { name: "Ounce", line: "Calorie & macro tracker", icon: "/assets/img/apps/ounce.png", dark: "/assets/img/apps/ounce-dark.png",
     store: "", page: "https://app.liamwinckel.com/ounce/", instagram: "", facebook: "", tiktok: "" },
-  { name: "Tempo", line: "Visual day planner", icon: "/assets/img/apps/tempo.png",
+  { name: "Tempo", line: "Visual day planner", icon: "/assets/img/apps/tempo.png", dark: "/assets/img/apps/tempo-dark.png",
     store: "", page: "https://app.liamwinckel.com/tempo/", instagram: "", facebook: "", tiktok: "" },
   { name: "Starcross", line: "Date nights for couples", icon: "/assets/img/apps/starcross.png",
     store: "", page: "https://app.liamwinckel.com/starcross/", instagram: "", facebook: "", tiktok: "" },
@@ -231,7 +231,7 @@ $("#marketing").innerHTML = `<div class="mk">
 
 // apps
 $("#apps").innerHTML = APPS.map(a => `<div class="app">
-  <a class="icon" href="${a.page}" ${ext}><img src="${a.icon}" alt="" loading="lazy"></a>
+  <a class="icon" href="${a.page}" ${ext}>${a.dark ? `<picture class="ic"><source srcset="${a.dark}" media="(prefers-color-scheme: dark)"><img src="${a.icon}" alt="" loading="lazy"></picture>` : `<img src="${a.icon}" alt="" loading="lazy">`}</a>
   <div class="t"><b>${a.name}</b><small>${a.line}</small></div>
   ${a.store ? `<a class="store" href="${a.store}" ${ext} aria-label="${a.name} on the App Store">${ICON.apple}App Store</a>` : `<a class="store soon" href="${a.page}" ${ext} aria-label="${a.name}: coming soon">Coming soon</a>`}
   <div class="socs">${socs(a, a.name)}<a href="${a.page}" ${ext} aria-label="${a.name} website">${ICON.globe}</a></div>
